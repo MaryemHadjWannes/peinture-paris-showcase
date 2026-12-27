@@ -14,6 +14,7 @@
 - [Accueil](https://hn-renovation.fr/): présentation de l'entreprise, prestations, avis, questions fréquentes et formulaire de devis
 - [Réalisations](https://hn-renovation.fr/realisations): photos de chantiers (enduit, peinture intérieure, escaliers, avant/après)
 - [Avis clients](https://hn-renovation.fr/avis): avis Google laissés par les clients
+- [Politique de confidentialité](https://hn-renovation.fr/confidentialite): données personnelles et droits des visiteurs
 - [Demande de devis](https://hn-renovation.fr/#contact): formulaire de contact pour un devis gratuit
 
 ## Prestations à Cambrai
@@ -21,8 +22,15 @@
 - [Artisan peintre à Cambrai](https://hn-renovation.fr/artisan-peintre/cambrai-59400): peinture intérieure et extérieure, enduits, plâtrerie et finitions
 - [Peinture intérieure à Cambrai](https://hn-renovation.fr/peinture-interieure/cambrai-59400): murs, plafonds, boiseries, préparation et finitions
 - [Peinture extérieure à Cambrai](https://hn-renovation.fr/peinture-exterieure/cambrai-59400): façades, murs extérieurs et protection contre les intempéries
-- [Enduit professionnel à Cambrai](https://hn-renovation.fr/enduit/cambrai-59400): ratissage, bandes, rebouchage et murs lisses avant peinture
+- [Enduit et ratissage à Cambrai](https://hn-renovation.fr/enduit/cambrai-59400): ratissage, bandes, rebouchage et murs lisses avant peinture
 - [Plâtrerie et finitions à Cambrai](https://hn-renovation.fr/platrerie/cambrai-59400): cloisons, plafonds, reprises et préparation avant peinture
+
+## Chantiers à Cambrai
+
+- [Joints de placo et peinture d'une grande pièce](https://hn-renovation.fr/realisations/joints-placo-peinture-cambrai): photos avant / après
+- [Peinture de façade ocre](https://hn-renovation.fr/realisations/peinture-facade-cambrai): façade et pignon
+- [Peinture intérieure d'une maison](https://hn-renovation.fr/realisations/peinture-interieure-maison-cambrai): murs et plafonds blancs dans plusieurs pièces
+- [Peinture au pistolet d'un grand volume](https://hn-renovation.fr/realisations/peinture-pistolet-grand-volume-cambrai): pièce à très haut plafond
 
 ## Zones d'intervention
 

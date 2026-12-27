@@ -15,7 +15,7 @@ import { API_BASE } from "@/lib/api";
 const categories: Category[] = [
   {
     id: "enduit",
-    title: "Enduit Professionnel",
+    title: "Enduit et ratissage",
     description: "Murs lisses et finitions soignées avant peinture.",
   },
   {

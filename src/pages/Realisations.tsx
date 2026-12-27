@@ -2,6 +2,8 @@
 import SeoHead from "@/components/SeoHead";
 import { REALISATIONS_META } from "@/data/routeMeta";
 import Navigation from "@/components/Navigation";
+import ProjectCards from "@/components/ProjectCards";
+import { PROJECTS } from "@/data/projects";
 import Portfolio from "@/components/Portfolio";
 import Footer from "@/components/Footer";
 
@@ -27,6 +29,7 @@ const Realisations = () => {
             </p>
           </div>
         </div>
+        <ProjectCards title="Chantiers à Cambrai" projects={PROJECTS} />
         <Portfolio />
       </main>
       <Footer />

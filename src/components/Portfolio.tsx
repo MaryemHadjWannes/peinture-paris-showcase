@@ -76,7 +76,7 @@ const Portfolio = () => {
 
       const newProjects: Project[] = [
         {
-          title: "Enduit Professionnel",
+          title: "Enduit et ratissage",
           description:
             "Surfaces parfaitement préparées et ratissées pour des finitions impeccables.",
           images: fetchedMap.enduit?.map((f) => f.url) || [],

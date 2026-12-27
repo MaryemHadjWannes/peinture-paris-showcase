@@ -17,7 +17,7 @@ const baseServices = [
   {
     slug: "enduit",
     icon: Brush,
-    title: "Enduit Professionnel",
+    title: "Enduit et ratissage",
     description: "Préparation parfaite des surfaces avec des enduits de haute qualité",
     features: [
       "Application de bandes calicot et bandes armées",

@@ -22,9 +22,10 @@ const Navigation = () => {
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
   // Home page sections are lazily mounted: scrollToSection() mounts them first.
-  // From another page, ScrollToTop handles the /#id navigation.
+  // The current page may have the section too (quote form on service pages).
+  // Otherwise ScrollToTop handles the /#id navigation.
   const goToHomeSection = (id: string) => {
-    if (location.pathname !== "/") {
+    if (location.pathname !== "/" && !document.getElementById(id)) {
       navigate(`/#${id}`);
       return;
     }

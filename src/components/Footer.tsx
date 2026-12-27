@@ -12,15 +12,14 @@ import { openCookieSettings } from '@/lib/consent';
 const Footer = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const currentYear = new Date().getFullYear();
   const citySlugs = useMemo(() => new Set(CITIES.map((city) => city.slug)), []);
-  const shareUrl = `https://hn-renovation.fr${location.pathname}${location.search}`;
+  const shareUrl = `https://hn-renovation.fr${location.pathname}`;
   const encodedShareUrl = encodeURIComponent(shareUrl);
   const encodedShareText = encodeURIComponent("HN Rénovation - Artisan peintre");
 
-  // Home sections are lazily mounted; from another page ScrollToTop handles /#id.
+  // Section of the current page if it has one, else of the home page (ScrollToTop handles /#id).
   const scrollToSection = (id: string) => {
-    if (location.pathname !== "/") {
+    if (location.pathname !== "/" && !document.getElementById(id)) {
       navigate(`/#${id}`);
       return;
     }
@@ -113,7 +112,7 @@ const Footer = () => {
                     to={`/enduit/${activeCitySlug}`}
                     className="hover:text-accent underline w-full text-left inline-block"
                   >
-                    Enduit Professionnel
+                    Enduit et ratissage
                   </Link>
                 </li>
                 <li>
@@ -317,7 +316,10 @@ const Footer = () => {
           <div className="pt-6 sm:pt-8 border-t border-primary-foreground/20">
             <div className="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0 text-xs sm:text-sm">
               <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
-                <span>© {currentYear} HN Rénovation. Tous droits réservés.</span>
+                <span>© HN Rénovation. Tous droits réservés.</span>
+                <Link to="/confidentialite" className="underline hover:text-accent">
+                  Confidentialité
+                </Link>
                 <button type="button" onClick={openCookieSettings} className="underline hover:text-accent">
                   Gestion des cookies
                 </button>

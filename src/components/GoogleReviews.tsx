@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Star, ExternalLink } from "lucide-react";
-import { GoogleReview, useGoogleReviews } from "@/hooks/useGoogleReviews";
+import { formatReviewDate, googleReviews, type GoogleReview } from "@/data/googleReviews";
 import { useIntersectionAnimation } from "@/hooks/useIntersectionAnimation";
 
 type Review = GoogleReview;
@@ -50,11 +50,9 @@ const ReviewCard: React.FC<{ review: Review; index: number }> = ({ review: r, in
 
           <div className="mt-2 flex items-center justify-between gap-2">
             <Stars value={r.rating} />
-            {r.relativeDate ? (
-              <span className="text-xs text-muted-foreground whitespace-nowrap">
-                {r.relativeDate}
-              </span>
-            ) : null}
+            <span className="text-xs text-muted-foreground whitespace-nowrap">
+              {formatReviewDate(r.dateISO)}
+            </span>
           </div>
         </CardHeader>
 
@@ -77,10 +75,7 @@ const REVIEW_GRID: Record<number, string> = {
 };
 
 const GoogleReviews: React.FC<{ max?: number }> = ({ max = 4 }) => {
-  const { data } = useGoogleReviews();
-  const reviews: Review[] = data?.reviews ?? [];
-  const summary = data?.summary ?? {};
-  const googleMapsUrl: string | undefined = data?.googleMapsUrl;
+  const { reviews, summary, googleMapsUrl } = googleReviews;
 
   const preview = React.useMemo(() => {
     const withText = reviews.filter((r) => r.text && r.text.trim().length > 0);

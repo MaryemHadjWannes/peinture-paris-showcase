@@ -7,10 +7,14 @@ import { Label } from "@/components/ui/label";
 import { Mail, Phone, MapPin, Clock, Send, Loader2 } from "lucide-react";
 import { Toaster } from "@/components/ui/toaster";
 import { useToast } from "@/hooks/use-toast";
+import { Link } from "react-router-dom";
+import { track } from "@/lib/track";
 import type { City } from "@/data/seo";
 
 type ContactProps = {
   city: City;
+  /** Service page the form is on: preselects the type of work. */
+  serviceSlug?: string;
 };
 
 // Single active channel for quote requests: Formspree (forwards to the company email).
@@ -24,6 +28,13 @@ const PROJECT_TYPES = [
   "Plâtrerie / finitions",
   "Autre",
 ];
+
+const PROJECT_TYPE_BY_SERVICE: Record<string, string> = {
+  "peinture-interieure": PROJECT_TYPES[0],
+  "peinture-exterieure": PROJECT_TYPES[1],
+  enduit: PROJECT_TYPES[2],
+  platrerie: PROJECT_TYPES[3],
+};
 
 const EMPTY_FORM = {
   name: "",
@@ -40,9 +51,9 @@ type Status = "idle" | "sending" | "success" | "error";
 const selectClassName =
   "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm";
 
-const Contact: React.FC<ContactProps> = ({ city }) => {
+const Contact: React.FC<ContactProps> = ({ city, serviceSlug }) => {
   const { toast } = useToast();
-  const [formData, setFormData] = useState(EMPTY_FORM);
+  const [formData, setFormData] = useState({ ...EMPTY_FORM, project: PROJECT_TYPE_BY_SERVICE[serviceSlug ?? ""] ?? "" });
   const [status, setStatus] = useState<Status>("idle");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -54,6 +65,7 @@ const Contact: React.FC<ContactProps> = ({ city }) => {
     if (status === "sending") return; // no double submission
 
     const data = new FormData(e.currentTarget);
+    data.append("page", window.location.pathname);
     data.append("_subject", `Demande de devis${formData.project ? ` – ${formData.project}` : ""}`);
 
     setStatus("sending");
@@ -66,6 +78,7 @@ const Contact: React.FC<ContactProps> = ({ city }) => {
 
       if (res.ok) {
         setStatus("success");
+        track("generate_lead", { page_path: window.location.pathname, project_type: formData.project || "Non précisé" });
         toast({ title: "Message envoyé !", description: "Nous vous recontacterons dans les plus brefs délais." });
         setFormData(EMPTY_FORM);
       } else {
@@ -173,7 +186,8 @@ const Contact: React.FC<ContactProps> = ({ city }) => {
                     Les informations de ce formulaire servent uniquement à traiter votre demande de devis et à vous
                     recontacter. Elles sont transmises par e-mail à HN Rénovation via le service Formspree et ne sont ni
                     vendues ni cédées. Pour y accéder ou les faire supprimer, écrivez à{" "}
-                    <a href={`mailto:${CONTACT_EMAIL}`} className="underline hover:text-accent-strong">{CONTACT_EMAIL}</a>.
+                    <a href={`mailto:${CONTACT_EMAIL}`} className="underline hover:text-accent-strong">{CONTACT_EMAIL}</a>. En savoir plus :{" "}
+                    <Link to="/confidentialite" className="underline hover:text-accent-strong">politique de confidentialité</Link>.
                   </p>
 
                   <Button type="submit" size="lg" className="w-full sm:w-auto hover-lift px-6 sm:px-8" disabled={isSending}>

@@ -4,6 +4,9 @@ import { useParams, Link } from "react-router-dom";
 import ServiceLayout, { CitySeo } from "@/pages/services/ServiceLayout";
 import { CITIES, SERVICES, cityPath } from "@/data/seo";
 import { getServiceMeta } from "@/data/routeMeta";
+import ProjectCards from "@/components/ProjectCards";
+import QuoteSection from "@/components/QuoteSection";
+import { getProjectsFor } from "@/data/projects";
 import NotFound from "@/pages/NotFound";
 
 import PeintureExterieureContent from "@/pages/services/PeintureExterieureContent";
@@ -59,6 +62,8 @@ export default function CityServicePage() {
     return <NotFound />;
   }
 
+  const projects = getProjectsFor(slug, city.slug);
+
   return (
     <ServiceLayout meta={meta}>
       <nav aria-label="Fil d’Ariane" className="container mx-auto px-4 pt-6 text-sm">
@@ -67,6 +72,8 @@ export default function CityServicePage() {
         <span aria-current="page"> / {SERVICES.find((service) => service.slug === slug)?.label}</span>
       </nav>
       {renderServiceContent(slug, city)}
+      {projects.length ? <ProjectCards title={`Chantiers à ${city.name} en photos`} projects={projects} /> : null}
+      <QuoteSection city={city} serviceSlug={slug} />
       <section className="container mx-auto px-4 py-10 max-w-6xl">
         <h2 className="subsection-title mb-4">Autres prestations à {city.name}</h2>
         <ul className="flex flex-wrap gap-4">

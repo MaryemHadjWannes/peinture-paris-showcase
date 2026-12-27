@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { CITIES, SERVICES, cityPath } from '../src/data/seo';
-import { getRouteMeta, SITE_URL } from '../src/data/routeMeta';
+import { CITIES, SERVICES } from '../src/data/seo';
+import { PROJECTS } from '../src/data/projects';
+import { getRouteMeta, PUBLIC_PATHS, SITE_URL } from '../src/data/routeMeta';
 
-const paths = ['/', '/realisations', '/avis', ...CITIES.map(cityPath),
-  ...CITIES.flatMap(city => SERVICES.map(service => `/${service.slug}/${city.slug}`))];
-const canonicalPaths = [...new Set(paths)];
+const canonicalPaths = PUBLIC_PATHS;
+assert.equal(new Set(canonicalPaths).size, canonicalPaths.length, 'Duplicate public path');
 const sitemap = readFileSync('public/sitemap.xml', 'utf8');
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
 assert.equal(new Set(urls).size, urls.length, 'Duplicate sitemap URL');
@@ -21,8 +21,11 @@ for (const pathname of canonicalPaths) {
   assert.ok(existsSync(`public${new URL(meta.ogImage).pathname}`), `Missing social image: ${meta.ogImage}`);
   for (const crumb of meta.breadcrumbs ?? []) assert.ok(getRouteMeta(new URL(crumb.url).pathname), `Broken breadcrumb: ${crumb.url}`);
 }
-for (const pathname of ['/missing', '/enduit/missing', '/missing/cambrai-59400', '/administrator', '/admin-fake', '/a/b/c']) {
+for (const pathname of ['/missing', '/enduit/missing', '/missing/cambrai-59400', '/administrator', '/admin-fake', '/realisations/missing', '/a/b/c']) {
   assert.equal(getRouteMeta(pathname), null, `Unknown route accepted: ${pathname}`);
 }
+for (const photo of PROJECTS.flatMap(project => project.photos)) {
+  for (const suffix of ['', '-640']) assert.ok(existsSync(`public/realisations/${photo.file}${suffix}.webp`), `Missing photo: ${photo.file}${suffix}`);
+}
 assert.equal(getRouteMeta('/admin')?.robots, 'noindex, nofollow');
-console.log(`SEO checks passed: ${canonicalPaths.length} canonical pages, ${CITIES.length} cities, ${CITIES.length * SERVICES.length} service pages.`);
+console.log(`SEO checks passed: ${canonicalPaths.length} canonical pages, ${CITIES.length} cities, ${CITIES.length * SERVICES.length} service pages, ${PROJECTS.length} projects.`);

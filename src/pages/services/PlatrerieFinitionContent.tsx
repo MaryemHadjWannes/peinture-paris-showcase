@@ -1,6 +1,7 @@
 // src/pages/services/PlatrerieFinitionContent.tsx
 import React from "react";
 import type { CitySeo } from "@/pages/services/ServiceLayout";
+import ServicePhotos from "@/pages/services/ServicePhotos";
 import { ctaPrimary, ctaSecondary } from "@/pages/services/cta";
 
 type Props = { city: CitySeo };
@@ -58,62 +59,6 @@ function MapEmbed({ city }: { city: CitySeo }) {
   );
 }
 
-function ServicePhotos({ city }: { city: CitySeo }) {
-  // Re-use existing images to avoid adding new assets
-  return (
-    <div className="grid gap-4">
-      <div className="overflow-hidden rounded-2xl border shadow-sm bg-white/60">
-        <img
-          src="/enduit2.webp"
-          alt={`Plâtrerie à ${city.name} (${city.department}) : finitions propres, surfaces lisses et préparation avant peinture`}
-          title={`Plâtrerie et finitions à ${city.name}`}
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
-          width={1400}
-          height={900}
-          className="h-[260px] w-full object-cover"
-        />
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="overflow-hidden rounded-2xl border shadow-sm bg-white/60">
-          <img
-            src="/enduit3.webp"
-            alt={`Finitions plâtrerie à ${city.name} : joints, bandes, reprise des angles et préparation des supports`}
-            title={`Finitions plâtrerie à ${city.name} – joints / bandes`}
-            loading="lazy"
-            decoding="async"
-            fetchPriority="low"
-            width={900}
-            height={700}
-            className="h-[180px] w-full object-cover"
-          />
-        </div>
-
-        <div className="overflow-hidden rounded-2xl border shadow-sm bg-white/60">
-          <img
-            src="/enduit1.webp"
-            alt={`Enduits et finitions intérieures à ${city.name} : rendu lisse, prêt à peindre, contrôle qualité`}
-            title={`Finition intérieure à ${city.name} – prêt à peindre`}
-            loading="lazy"
-            decoding="async"
-            fetchPriority="low"
-            width={900}
-            height={700}
-            className="h-[180px] w-full object-cover"
-          />
-        </div>
-      </div>
-
-      <p className="text-sm text-muted-foreground leading-relaxed">
-        La plâtrerie et les finitions (joints, angles, reprises) sont déterminantes pour un rendu net, durable, et une
-        peinture qui “tombe bien”.
-      </p>
-    </div>
-  );
-}
-
 const PriceFactor = ({ title, desc }: { title: string; desc: string }) => (
   <div className="rounded-2xl border bg-white/60 p-5 shadow-sm">
     <div className="font-heading font-semibold">{title}</div>
@@ -148,7 +93,7 @@ export default function PlatrerieFinitionContent({ city }: Props) {
               </p>
 
               <div className="pt-2 flex flex-col sm:flex-row gap-3">
-                <a href="/#contact" className={ctaPrimary}>
+                <a href="#contact" className={ctaPrimary}>
                   Demander un devis gratuit
                 </a>
                 <a href="/realisations" className={ctaSecondary}>
@@ -179,7 +124,10 @@ export default function PlatrerieFinitionContent({ city }: Props) {
 
           {/* RIGHT */}
           <div className="rounded-2xl border bg-white/60 p-6 shadow-sm lg:sticky lg:top-36">
-            <ServicePhotos city={city} />
+            <ServicePhotos main="enduit2" others={["enduit3", "enduit1"]}>
+              La plâtrerie et les finitions (joints, angles, reprises) sont déterminantes pour un rendu net, durable, et une
+              peinture qui “tombe bien”.
+            </ServicePhotos>
           </div>
         </div>
       </section>
@@ -295,7 +243,7 @@ export default function PlatrerieFinitionContent({ city }: Props) {
         </div>
 
         <div className="mt-6">
-          <a href="/#contact" className={ctaPrimary}>
+          <a href="#contact" className={ctaPrimary}>
             Demander un devis gratuit après visite
           </a>
         </div>
@@ -323,7 +271,7 @@ export default function PlatrerieFinitionContent({ city }: Props) {
             </ul>
 
             <div className="mt-6 flex flex-col sm:flex-row gap-3">
-              <a href="/#contact" className={ctaPrimary}>
+              <a href="#contact" className={ctaPrimary}>
                 Demander un devis gratuit plâtrerie
               </a>
               <a href="/realisations" className={ctaSecondary}>

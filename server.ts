@@ -471,7 +471,17 @@ app.use((req: Request, res: Response, next: express.NextFunction) => {
 });
 
 // index: false so "/" goes through the SPA handler below and gets its metadata.
-app.use(express.static(frontend, { redirect: false, index: false }));
+// Vite puts a content hash in /assets/ names and fonts never change: browsers may
+// keep them for a year. Photos keep their name when replaced: one day.
+app.use(express.static(frontend, {
+  redirect: false,
+  index: false,
+  setHeaders: (res, filePath) => {
+    const file = path.relative(frontend, filePath).split(path.sep).join("/");
+    if (/^(assets|fonts)\//.test(file)) res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+    else if (/\.(webp|jpe?g|png|svg|ico)$/.test(file)) res.setHeader("Cache-Control", "public, max-age=86400");
+  },
+}));
 
 // The built index.html with the route's title/description/canonical/Open Graph
 // tags injected, so they are present before JavaScript runs. The tags carry
@@ -482,7 +492,15 @@ let indexTemplate: string | null = null;
 const escapeHtml = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const renderIndex = (meta: RouteMeta): string | null => {
+// HTML of each public page, rendered at build time (scripts/prerender.ts). Without
+// it the page still works: React renders everything in the browser.
+const pagesPath = path.join(process.cwd(), "dist-ssr", "pages.json");
+const prerenderedPages: Record<string, string> = fs.existsSync(pagesPath)
+  ? JSON.parse(fs.readFileSync(pagesPath, "utf8"))
+  : {};
+if (!Object.keys(prerenderedPages).length) console.warn("No prerendered pages: run npm run build.");
+
+const renderIndex = (meta: RouteMeta, body = ""): string | null => {
   if (indexTemplate === null) {
     if (!fs.existsSync(indexPath)) return null;
     indexTemplate = fs.readFileSync(indexPath, "utf8");
@@ -507,12 +525,16 @@ const renderIndex = (meta: RouteMeta): string | null => {
   return indexTemplate
     .replace(/<!-- route-preload:[^>]*-->/, () => preload)
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escapeHtml(meta.title)}</title>`)
-    .replace("</head>", () => `    ${tags}${jsonLd}\n  </head>`);
+    .replace("</head>", () => `    ${tags}${jsonLd}\n  </head>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
 };
 
 app.use((req: Request, res: Response) => {
   const found = isSpaRoute(req.path);
-  const html = renderIndex((found && getRouteMeta(req.path)) || NOT_FOUND_META);
+  const html = renderIndex(
+    (found && getRouteMeta(req.path)) || NOT_FOUND_META,
+    Object.hasOwn(prerenderedPages, req.path) ? prerenderedPages[req.path] : "",
+  );
   // Unknown route → 404 status but render SPA 404 screen
   res.status(found ? 200 : 404);
   if (html === null) return res.sendFile(indexPath);

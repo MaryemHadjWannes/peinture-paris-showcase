@@ -39,11 +39,9 @@ export default function CityPage() {
           <Suspense fallback={null}>
             <Services city={city} />
           </Suspense>
-        <LazyRender minHeight="420px">
-          <Suspense fallback={null}>
-            <GoogleReviews />
-          </Suspense>
-        </LazyRender>
+        <Suspense fallback={null}>
+          <GoogleReviews />
+        </Suspense>
           <Suspense fallback={null}>
             <Faq city={city} />
           </Suspense>

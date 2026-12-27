@@ -1,6 +1,7 @@
 import React, { useCallback } from "react";
 import type { City } from "@/data/seo";
 import { useNavigate } from "react-router-dom";
+import { googleReviews } from "@/data/googleReviews";
 import { scrollToSection } from "@/lib/scroll";
 
 // Public hero images with stable URLs (no hashing) for optimal preload.
@@ -14,6 +15,14 @@ const heroImageJpg640 = "/hero-640.jpg";
 const heroImageJpg960 = "/hero-960.jpg";
 const heroImageJpg1280 = "/hero-1280.jpg";
 
+const { rating, totalReviews } = googleReviews.summary;
+
+const FACTS = [
+  { title: "Devis gratuit", detail: "après visite" },
+  { title: "Basé à Cambrai", detail: "entreprise locale" },
+  { title: "Tous clients", detail: "particuliers et professionnels" },
+];
+
 type HeroProps = {
   city: City;
   serviceLabel?: string; // optional for /:serviceSlug/:citySlug
@@ -23,10 +32,6 @@ type HeroProps = {
 
 const Hero: React.FC<HeroProps> = ({ city, serviceLabel, priority = false, titleOverride }) => {
   const navigate = useNavigate();
-
-  const projects = 50;
-  const clients = 48;
-  const satisfaction = 96;
 
   const goToRealisations = useCallback(() => {
     navigate("/realisations");
@@ -91,35 +96,19 @@ const Hero: React.FC<HeroProps> = ({ city, serviceLabel, priority = false, title
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 mb-10 sm:mb-12 max-w-md mx-auto">
-          <div className="text-center">
-            <div className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-accent mb-1 drop-shadow">
-              {projects}
-              <span aria-hidden="true">+</span>
-            </div>
-            <div className="text-xs sm:text-sm text-white/80">Projets Réalisés</div>
-          </div>
-
-          <div className="text-center">
-            <div className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-accent mb-1 drop-shadow">
-              {clients}
-              <span aria-hidden="true">+</span>
-            </div>
-            <div className="text-xs sm:text-sm text-white/80">Clients Satisfaits</div>
-          </div>
-
-          <div className="text-center">
-            <div className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-accent mb-1 drop-shadow">
-              {satisfaction}%
-            </div>
-            <div className="text-xs sm:text-sm text-white/80">Satisfaction</div>
-          </div>
-        </div>
+        <ul className="mx-auto mb-10 grid max-w-2xl grid-cols-1 gap-4 sm:mb-12 sm:grid-cols-3 sm:gap-8">
+          {FACTS.map((fact) => (
+            <li key={fact.title} className="text-center">
+              <div className="mb-1 font-heading text-xl font-bold text-accent drop-shadow sm:text-2xl">{fact.title}</div>
+              <div className="text-xs text-white/80 sm:text-sm">{fact.detail}</div>
+            </li>
+          ))}
+        </ul>
 
         <div className="flex justify-center mb-8">
           <div className="inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-sm font-semibold text-slate-900 shadow-lg shadow-black/10">
-            <span className="text-accent">5.0 / 5</span>
-            <span className="text-muted-foreground">• 7 avis Google authentiques</span>
+            <span className="text-accent">{rating.toFixed(1)} / 5</span>
+            <span className="text-muted-foreground">• {totalReviews} avis sur Google</span>
           </div>
         </div>
 
