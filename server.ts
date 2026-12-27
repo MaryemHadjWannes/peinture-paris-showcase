@@ -428,18 +428,18 @@ const servicePage = (service: string, city: string) =>
 const isSpaRoute = (pathname: string) => getRouteMeta(pathname) !== null;
 
 // One URL per page for search engines: www → apex domain, and no trailing slash
-// (/realisations/ → /realisations). Leading slashes are collapsed so that
-// "//other-site.com/" cannot turn into an open redirect.
+// (/realisations/ → /realisations) or doubled slash (//avis → /avis). Slashes
+// are collapsed so that "//other-site.com/" cannot turn into an open redirect.
 const CANONICAL_HOST = "hn-renovation.fr";
 app.use((req: Request, res: Response, next: express.NextFunction) => {
   if (req.method !== "GET" && req.method !== "HEAD") return next();
   if (req.get("host") === `www.${CANONICAL_HOST}`) {
     return res.redirect(301, `https://${CANONICAL_HOST}${req.originalUrl}`);
   }
-  if (req.path.length > 1 && req.path.endsWith("/") && !req.path.startsWith("/api/")) {
+  if (req.path.length > 1 && (req.path.endsWith("/") || req.path.includes("//")) && !req.path.startsWith("/api/")) {
     const queryIndex = req.originalUrl.indexOf("?");
     const query = queryIndex === -1 ? "" : req.originalUrl.slice(queryIndex);
-    const cleanPath = "/" + req.path.replace(/^\/+/, "").replace(/\/+$/, "");
+    const cleanPath = req.path.replace(/\/{2,}/g, "/").replace(/(?!^)\/$/, "");
     return res.redirect(301, cleanPath + query);
   }
   return next();

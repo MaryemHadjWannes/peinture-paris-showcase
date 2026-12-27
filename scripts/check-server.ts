@@ -27,6 +27,7 @@ try {
     const response = await fetch(`http://localhost:${port}${pathname}`);
     assert.equal(response.status, 200, pathname);
     const html = await response.text();
+    assert.ok(!html.includes('\0'), `Null byte in the page: ${pathname}`);
     const meta = getRouteMeta(pathname)!;
     assert.ok(html.includes(`<title>${meta.title}</title>`), `Wrong initial title: ${pathname}`);
     assert.ok(html.includes(`rel="canonical" href="${meta.canonical}"`), `Wrong canonical: ${pathname}`);
@@ -39,7 +40,7 @@ try {
   const redirects = [['/cambrai-59400', '/'], ['/artisan-peintre-cambrai', '/artisan-peintre/cambrai-59400'],
     ['/ville/douai-59500/enduit', '/douai-59500'], ['/ville/cambrai-59400/enduit', '/enduit/cambrai-59400'],
     ...CITIES.slice(1).flatMap(city => SERVICES.map(service => [`/${service.slug}/${city.slug}`, `/${city.slug}`])), ['/ville/douai-59500', '/douai-59500'], ['/ville/cambrai-59400', '/'],
-    ['/ravalement-facade', '/peinture-exterieure/cambrai-59400'], ['/renovation-interieure', '/peinture-interieure/cambrai-59400'], ['/avis/', '/avis'], ['/index.html', '/'],
+    ['/ravalement-facade', '/peinture-exterieure/cambrai-59400'], ['/renovation-interieure', '/peinture-interieure/cambrai-59400'], ['/avis/', '/avis'], ['//arras-62000', '/arras-62000'], ['/index.html', '/'],
     ...SERVICES.map(service => [service.path, `/${service.slug}/${CITIES[0].slug}`])];
   for (const [from, to] of redirects) {
     const response = await fetch(`http://localhost:${port}${from}`, { redirect: 'manual' });
