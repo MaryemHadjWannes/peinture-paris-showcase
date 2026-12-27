@@ -37,7 +37,9 @@ try {
     headings.add(h1[0]);
   }
   const redirects = [['/cambrai-59400', '/'], ['/artisan-peintre-cambrai', '/artisan-peintre/cambrai-59400'],
-    ['/ville/douai-59500/enduit', '/enduit/douai-59500'], ['/avis/', '/avis'], ['/index.html', '/'],
+    ['/ville/douai-59500/enduit', '/douai-59500'], ['/ville/cambrai-59400/enduit', '/enduit/cambrai-59400'],
+    ...CITIES.slice(1).flatMap(city => SERVICES.map(service => [`/${service.slug}/${city.slug}`, `/${city.slug}`])), ['/ville/douai-59500', '/douai-59500'], ['/ville/cambrai-59400', '/'],
+    ['/ravalement-facade', '/peinture-exterieure/cambrai-59400'], ['/renovation-interieure', '/peinture-interieure/cambrai-59400'], ['/avis/', '/avis'], ['/index.html', '/'],
     ...SERVICES.map(service => [service.path, `/${service.slug}/${CITIES[0].slug}`])];
   for (const [from, to] of redirects) {
     const response = await fetch(`http://localhost:${port}${from}`, { redirect: 'manual' });

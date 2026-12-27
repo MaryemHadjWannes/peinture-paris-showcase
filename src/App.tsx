@@ -13,7 +13,7 @@ const ProjectPage = lazy(() => import("./pages/ProjectPage"));
 const Confidentialite = lazy(() => import("./pages/Confidentialite"));
 const Avis = lazy(() => import("./pages/Avis"));
 const CookieConsent = lazy(() => import("@/components/CookieConsent"));
-import { DEFAULT_CITY, SERVICES } from "./data/seo";
+import { DEFAULT_CITY, SERVICES, servicePath } from "./data/seo";
 import ScrollToTop from "@/components/ScrollToTop";
 // ✅ pages services
 
@@ -35,7 +35,7 @@ const App = () => {
             <Route path="/artisan-peintre-cambrai" element={<Navigate to="/artisan-peintre/cambrai-59400" replace />} />
 
             {SERVICES.map((service) => (
-              <Route key={service.slug} path={service.path} element={<Navigate to={`/${service.slug}/${DEFAULT_CITY.slug}`} replace />} />
+              <Route key={service.slug} path={service.path} element={<Navigate to={servicePath(service.slug)} replace />} />
             ))}
             <Route path={`/${DEFAULT_CITY.slug}`} element={<Navigate to="/" replace />} />
             {/* SEO city routes */}

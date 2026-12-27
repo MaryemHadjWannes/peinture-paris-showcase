@@ -1,18 +1,17 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import nhLogoPng147 from '@/assets/nh-logo-147.png';
 import nhLogoPng294 from '@/assets/nh-logo-294.png';
 import nhLogoWebp147 from '@/assets/nh-logo-147.webp';
 import nhLogoWebp294 from '@/assets/nh-logo-294.webp';
 import { MapPin, Mail, Phone, Heart, Facebook, Linkedin, Twitter, Youtube } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { CITIES, DEFAULT_CITY } from '@/data/seo';
+import { servicePath } from '@/data/seo';
 import { scrollToSection as scrollToHomeSection } from '@/lib/scroll';
 import { openCookieSettings } from '@/lib/consent';
 
 const Footer = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const citySlugs = useMemo(() => new Set(CITIES.map((city) => city.slug)), []);
   const shareUrl = `https://hn-renovation.fr${location.pathname}`;
   const encodedShareUrl = encodeURIComponent(shareUrl);
   const encodedShareText = encodeURIComponent("HN Rénovation - Artisan peintre");
@@ -25,14 +24,6 @@ const Footer = () => {
     }
     scrollToHomeSection(id);
   };
-
-  const activeCitySlug = (() => {
-    const cleanPath = location.pathname.replace(/\/+$/, "");
-    const parts = cleanPath.split("/").filter(Boolean);
-    if (parts.length >= 2 && citySlugs.has(parts[1])) return parts[1];
-    if (parts.length === 1 && citySlugs.has(parts[0])) return parts[0];
-    return DEFAULT_CITY.slug;
-  })();
 
   return (
     <footer className="bg-primary text-primary-foreground py-8 sm:py-12">
@@ -109,7 +100,7 @@ const Footer = () => {
               <ul className="space-y-2 text-xs sm:text-sm text-primary-foreground/80">
                 <li>
                   <Link
-                    to={`/enduit/${activeCitySlug}`}
+                    to={servicePath("enduit")}
                     className="hover:text-accent underline w-full text-left inline-block"
                   >
                     Enduit et ratissage
@@ -117,7 +108,7 @@ const Footer = () => {
                 </li>
                 <li>
                   <Link
-                    to={`/peinture-interieure/${activeCitySlug}`}
+                    to={servicePath("peinture-interieure")}
                     className="hover:text-accent underline w-full text-left inline-block"
                   >
                     Peinture Intérieure
@@ -125,7 +116,7 @@ const Footer = () => {
                 </li>
                 <li>
                   <Link
-                    to={`/peinture-exterieure/${activeCitySlug}`}
+                    to={servicePath("peinture-exterieure")}
                     className="hover:text-accent underline w-full text-left inline-block"
                   >
                     Peinture Extérieure
@@ -133,7 +124,7 @@ const Footer = () => {
                 </li>
                 <li>
                   <Link
-                    to={`/platrerie/${activeCitySlug}`}
+                    to={servicePath("platrerie")}
                     className="hover:text-accent underline w-full text-left inline-block"
                   >
                     Plâtrerie et Finition
@@ -141,7 +132,7 @@ const Footer = () => {
                 </li>
                 <li>
                   <Link
-                    to={`/artisan-peintre/${activeCitySlug}`}
+                    to={servicePath("artisan-peintre")}
                     className="hover:text-accent underline w-full text-left inline-block"
                   >
                     Artisan peintre

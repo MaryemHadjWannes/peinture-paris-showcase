@@ -1,8 +1,8 @@
 // src/pages/CityServicePage.tsx
 import React, { useMemo } from "react";
-import { useParams, Link } from "react-router-dom";
+import { Navigate, useParams, Link } from "react-router-dom";
 import ServiceLayout, { CitySeo } from "@/pages/services/ServiceLayout";
-import { CITIES, SERVICES, cityPath } from "@/data/seo";
+import { CITIES, DEFAULT_CITY, SERVICES, cityPath, servicePath } from "@/data/seo";
 import { getServiceMeta } from "@/data/routeMeta";
 import ProjectCards from "@/components/ProjectCards";
 import QuoteSection from "@/components/QuoteSection";
@@ -57,9 +57,13 @@ export default function CityServicePage() {
   }
 
   const slug = serviceSlug ?? "";
-  const meta = getServiceMeta(slug, city);
+  const meta = getServiceMeta(slug);
   if (!meta) {
     return <NotFound />;
+  }
+
+  if (city.slug !== DEFAULT_CITY.slug) {
+    return <Navigate to={cityPath(city)} replace />;
   }
 
   const projects = getProjectsFor(slug, city.slug);
@@ -68,7 +72,6 @@ export default function CityServicePage() {
     <ServiceLayout meta={meta}>
       <nav aria-label="Fil d’Ariane" className="container mx-auto px-4 pt-6 text-sm">
         <Link to="/" className="underline">Accueil</Link>
-        {city.slug !== CITIES[0].slug && <> / <Link to={cityPath(city)} className="underline">{city.name}</Link></>}
         <span aria-current="page"> / {SERVICES.find((service) => service.slug === slug)?.label}</span>
       </nav>
       {renderServiceContent(slug, city)}
@@ -78,7 +81,7 @@ export default function CityServicePage() {
         <h2 className="subsection-title mb-4">Autres prestations à {city.name}</h2>
         <ul className="flex flex-wrap gap-4">
           {SERVICES.filter((service) => service.slug !== slug).map((service) => (
-            <li key={service.slug}><Link className="underline hover:text-accent-strong" to={`/${service.slug}/${city.slug}`}>{service.label} à {city.name}</Link></li>
+            <li key={service.slug}><Link className="underline hover:text-accent-strong" to={servicePath(service.slug)}>{service.label} à {city.name}</Link></li>
           ))}
         </ul>
       </section>

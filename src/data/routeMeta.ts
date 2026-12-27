@@ -3,7 +3,7 @@
 // the same tags into the initial HTML so crawlers and social networks (which do
 // not run JavaScript) get a unique title, description, canonical and Open Graph
 // preview for each URL. Keep imports relative: server.ts runs this file with tsx.
-import { CITIES, DEFAULT_CITY, SERVICES, cityPath, type City } from "./seo";
+import { CITIES, DEFAULT_CITY, SERVICES, cityPath, servicePath, type City } from "./seo";
 import { PROJECTS, getProjectBySlug, projectPath, type Project } from "./projects";
 
 export const SITE_URL = "https://hn-renovation.fr";
@@ -66,7 +66,7 @@ const INDEX = "index, follow";
 const NOINDEX = "noindex, nofollow";
 
 export const HOME_META: RouteMeta = {
-  title: "Peintre à Cambrai (59) | HN Rénovation, peinture et enduits",
+  title: "Peintre en bâtiment à Cambrai (59) | HN Rénovation",
   description:
     "HN Rénovation, artisan peintre à Cambrai (59) dans le Nord : peinture intérieure et extérieure, enduits, plâtrerie, façades. Devis gratuit.",
   canonical: `${SITE_URL}/`,
@@ -134,8 +134,10 @@ export function getCityMeta(city: City): RouteMeta {
   };
 }
 
-export function getServiceMeta(serviceSlug: string, city: City): RouteMeta | null {
-  const canonical = `${SITE_URL}/${serviceSlug}/${city.slug}`;
+/** Service page metadata (Cambrai only, see servicePath). */
+export function getServiceMeta(serviceSlug: string): RouteMeta | null {
+  const city = DEFAULT_CITY;
+  const canonical = `${SITE_URL}${servicePath(serviceSlug)}`;
   const service = SERVICES.find((s) => s.slug === serviceSlug);
   const image = SERVICE_IMAGES[serviceSlug];
   const base = {
@@ -148,9 +150,6 @@ export function getServiceMeta(serviceSlug: string, city: City): RouteMeta | nul
     breadcrumbs: service
       ? [
           HOME_CRUMB,
-          ...(city.slug === DEFAULT_CITY.slug
-            ? []
-            : [{ name: `Peintre à ${city.name}`, url: `${SITE_URL}/${city.slug}` }]),
           { name: `${service.label} à ${city.name}`, url: canonical },
         ]
       : undefined,
@@ -223,7 +222,7 @@ export const PUBLIC_PATHS: string[] = [
   "/avis",
   "/confidentialite",
   ...CITIES.filter((city) => city.slug !== DEFAULT_CITY.slug).map(cityPath),
-  ...CITIES.flatMap((city) => SERVICES.map((service) => `/${service.slug}/${city.slug}`)),
+  ...SERVICES.map((service) => servicePath(service.slug)),
 ];
 
 /** Metadata for a URL path, or null when the route does not exist (404). */
@@ -245,8 +244,7 @@ export function getRouteMeta(pathname: string): RouteMeta | null {
       const project = getProjectBySlug(parts[1]);
       return project ? getProjectMeta(project) : null;
     }
-    const city = CITIES.find((c) => c.slug === parts[1]);
-    return city ? getServiceMeta(parts[0], city) : null;
+    return parts[1] === DEFAULT_CITY.slug ? getServiceMeta(parts[0]) : null;
   }
   return null;
 }

@@ -421,6 +421,10 @@ const frontend = path.join(process.cwd(), "dist");
 const rootServiceRedirects = new Set<string>(SERVICE_SLUGS);
 const defaultCitySlug = CITIES[0].slug;
 const citySlugs = new Set(CITIES.map((city) => city.slug));
+const townCitySlugs = new Set([...citySlugs].filter((slug) => slug !== defaultCitySlug));
+// Service pages exist for Cambrai only.
+const servicePage = (service: string, city: string) =>
+  city === defaultCitySlug ? `/${service}/${city}` : `/${city}`;
 const isSpaRoute = (pathname: string) => getRouteMeta(pathname) !== null;
 
 // One URL per page for search engines: www → apex domain, and no trailing slash
@@ -449,7 +453,23 @@ app.use((req: Request, res: Response, next: express.NextFunction) => {
   }
   const legacyCityService = cleanPath.match(/^\/ville\/([^/]+)\/([^/]+)$/);
   if (legacyCityService && citySlugs.has(legacyCityService[1]) && rootServiceRedirects.has(legacyCityService[2])) {
-    return res.redirect(301, `/${legacyCityService[2]}/${legacyCityService[1]}`);
+    return res.redirect(301, servicePage(legacyCityService[2], legacyCityService[1]));
+  }
+  // Former service pages of the other towns, merged into the town pages.
+  const townService = cleanPath.match(/^\/([^/]+)\/([^/]+)$/);
+  if (townService && rootServiceRedirects.has(townService[1]) && townCitySlugs.has(townService[2])) {
+    return res.redirect(301, servicePage(townService[1], townService[2]));
+  }
+  // Pages of the first version of the site, still shown by Google.
+  const legacyCity = cleanPath.match(/^\/ville\/([^/]+)$/);
+  if (legacyCity && citySlugs.has(legacyCity[1])) {
+    return res.redirect(301, legacyCity[1] === defaultCitySlug ? "/" : `/${legacyCity[1]}`);
+  }
+  if (cleanPath === "/ravalement-facade") {
+    return res.redirect(301, `/peinture-exterieure/${defaultCitySlug}`);
+  }
+  if (cleanPath === "/renovation-interieure") {
+    return res.redirect(301, `/peinture-interieure/${defaultCitySlug}`);
   }
   if (cleanPath === "/index.html") {
     return res.redirect(301, "/");

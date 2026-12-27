@@ -47,7 +47,7 @@ const Index = () => {
               Peinture à Cambrai (Nord) : services de rénovation intérieure et extérieure
             </h2>
             <p className="text-muted-foreground mb-4">
-              HN Rénovation est une entreprise et artisan peintre à Cambrai (59), au cœur du Nord, spécialisée dans la
+              HN Rénovation est un artisan peintre en bâtiment et décorateur à Cambrai (59), au cœur du Nord, spécialisé dans la
               rénovation et la décoration des maisons et locaux professionnels. Nous intervenons aussi dans les
               alentours (Douai, Valenciennes, Caudry, Arras) pour des chantiers soignés et durables.
             </p>

@@ -21,11 +21,11 @@ for (const pathname of canonicalPaths) {
   assert.ok(existsSync(`public${new URL(meta.ogImage).pathname}`), `Missing social image: ${meta.ogImage}`);
   for (const crumb of meta.breadcrumbs ?? []) assert.ok(getRouteMeta(new URL(crumb.url).pathname), `Broken breadcrumb: ${crumb.url}`);
 }
-for (const pathname of ['/missing', '/enduit/missing', '/missing/cambrai-59400', '/administrator', '/admin-fake', '/realisations/missing', '/a/b/c']) {
+for (const pathname of ['/missing', '/enduit/missing', '/missing/cambrai-59400', '/administrator', '/admin-fake', '/realisations/missing', '/enduit/douai-59500', '/a/b/c']) {
   assert.equal(getRouteMeta(pathname), null, `Unknown route accepted: ${pathname}`);
 }
 for (const photo of PROJECTS.flatMap(project => project.photos)) {
   for (const suffix of ['', '-640']) assert.ok(existsSync(`public/realisations/${photo.file}${suffix}.webp`), `Missing photo: ${photo.file}${suffix}`);
 }
 assert.equal(getRouteMeta('/admin')?.robots, 'noindex, nofollow');
-console.log(`SEO checks passed: ${canonicalPaths.length} canonical pages, ${CITIES.length} cities, ${CITIES.length * SERVICES.length} service pages, ${PROJECTS.length} projects.`);
+console.log(`SEO checks passed: ${canonicalPaths.length} canonical pages, ${CITIES.length} cities, ${SERVICES.length} service pages, ${PROJECTS.length} projects.`);

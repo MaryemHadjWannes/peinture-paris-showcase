@@ -29,6 +29,33 @@ interface AvantApresPair {
   after: string;
 }
 
+// Photos stored with the site (public/realisations), shown with those uploaded
+// from the admin.
+const local = (...files: string[]) => files.map((file) => `/realisations/${file}.webp`);
+
+const LOCAL_PROJECTS: Project[] = [
+  {
+    title: "Peinture Extérieure",
+    description: "Façades et pignons, avec protection des abords et échafaudages roulants.",
+    images: local("facade-ocre", "facade-ocre-pignon"),
+    tags: ["Façade", "Pignon"],
+  },
+  {
+    title: "Chantiers en cours",
+    description: "Joints, enduits et mise en peinture : les étapes avant le résultat final.",
+    images: local("grand-volume-pistolet", "piece-spots-avant", "joints-en-cours", "maison-piece-avant-sol"),
+    tags: ["Joints", "Préparation", "Pistolet"],
+  },
+];
+
+const LOCAL_AVANT_APRES: AvantApresPair[] = [
+  {
+    title: "Joints de placo et peinture d’une grande pièce",
+    before: "/realisations/piece-spots-avant.webp",
+    after: "/realisations/piece-spots-apres.webp",
+  },
+];
+
 const Portfolio = () => {
   const [projects, setProjects] = useState<Project[]>([]);
   const [avantApres, setAvantApres] = useState<AvantApresPair[]>([]);
@@ -86,7 +113,10 @@ const Portfolio = () => {
           title: "Peinture Intérieure",
           description:
             "Finitions soignées et durables avec peintures écologiques.",
-          images: fetchedMap["peinture-interieure"]?.map((f) => f.url) || [],
+          images: [
+            ...fetchedMap["peinture-interieure"].map((f) => f.url),
+            ...local("piece-spots-apres", "piece-spots-apres-2", "maison-piece-apres", "maison-angle", "maison-wc"),
+          ],
           tags: ["Couleurs", "Décoration", "Confort"],
         },
         {
@@ -96,6 +126,7 @@ const Portfolio = () => {
           images: fetchedMap["escalier-details"]?.map((f) => f.url) || [],
           tags: ["Détails", "Bois", "Harmonie"],
         },
+        ...LOCAL_PROJECTS,
       ];
 
       setProjects(newProjects);
@@ -129,7 +160,7 @@ const Portfolio = () => {
           apresMap.set(getId(img.filename), img.url);
       });
 
-      const pairs: AvantApresPair[] = [];
+      const pairs: AvantApresPair[] = [...LOCAL_AVANT_APRES];
       apresMap.forEach((after, id) => {
         const before = avantMap.get(id);
         if (before) {
@@ -144,6 +175,7 @@ const Portfolio = () => {
       setAvantApres(pairs);
     } catch (err) {
       console.error("Failed to fetch avant-apres:", err);
+      setAvantApres(LOCAL_AVANT_APRES);
     } finally {
       setIsLoadingAvantApres(false);
     }

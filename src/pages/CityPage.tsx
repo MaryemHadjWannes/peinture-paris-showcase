@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
+import WorkExamples from "@/components/WorkExamples";
 import LazyRender from "@/components/LazyRender";
 import { CITIES, cityPath } from "@/data/seo";
 import { getCityMeta } from "@/data/routeMeta";
@@ -39,6 +40,7 @@ export default function CityPage() {
           <Suspense fallback={null}>
             <Services city={city} />
           </Suspense>
+        <WorkExamples citySlug={city.slug} />
         <Suspense fallback={null}>
           <GoogleReviews />
         </Suspense>

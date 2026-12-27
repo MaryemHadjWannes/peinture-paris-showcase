@@ -6,7 +6,7 @@ import ProjectCards from "@/components/ProjectCards";
 import QuoteSection from "@/components/QuoteSection";
 import NotFound from "@/pages/NotFound";
 import { PROJECTS, getProjectBySlug } from "@/data/projects";
-import { SERVICES, getCityBySlug } from "@/data/seo";
+import { SERVICES, getCityBySlug, servicePath } from "@/data/seo";
 import { PROJECT_PHOTO_SIZES, getProjectMeta } from "@/data/routeMeta";
 
 export default function ProjectPage() {
@@ -62,7 +62,7 @@ export default function ProjectPage() {
           <ul className="mt-4 flex flex-wrap gap-4">
             {services.map((service) => (
               <li key={service.slug}>
-                <Link to={`/${service.slug}/${city.slug}`} className="underline hover:text-accent-strong">
+                <Link to={servicePath(service.slug)} className="underline hover:text-accent-strong">
                   {service.label} à {city.name}
                 </Link>
               </li>
