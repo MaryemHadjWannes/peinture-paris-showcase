@@ -53,6 +53,10 @@ export function cityPath(city: City): string {
   return city.slug === DEFAULT_CITY.slug ? "/" : `/${city.slug}`;
 }
 
+/** Service pages exist for Cambrai only: the copies made for the other towns
+ *  redirect to the town page. */
+export const servicePath = (serviceSlug: string): string => `/${serviceSlug}/${DEFAULT_CITY.slug}`;
+
 export type Service = {
   slug: string;   // "peinture-interieure"
   label: string;  // "Peinture intérieure"

@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Home, Building, Palette, Brush, Clock, Shield, ArrowRight, CheckCircle } from "lucide-react";
 import { Link } from "react-router-dom";
-import type { City } from "@/data/seo";
+import { servicePath, type City } from "@/data/seo";
 import { useIntersectionAnimation } from "@/hooks/useIntersectionAnimation";
 import { scrollToSection } from "@/lib/scroll";
 
@@ -105,8 +105,8 @@ const ServiceCard: React.FC<{ service: (typeof baseServices)[number]; city: City
           <div className="pt-4 border-t border-border/60 mt-auto space-y-3">
             <Button className="w-full" variant="outline" asChild>
               <Link
-                to={`/${service.slug}/${city.slug}`}
-                title={`Voir la page ${service.title} à ${city.name}`}
+                to={servicePath(service.slug)}
+                title={`Voir la page ${service.title}`}
               >
                 Voir la page
                 <ArrowRight className="ml-2 h-4 w-4" />

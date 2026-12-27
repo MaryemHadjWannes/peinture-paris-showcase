@@ -93,9 +93,9 @@ Le Dockerfile actuel installe également les outils de développement nécessair
 
 | Type | URLs |
 | --- | --- |
-| Pages générales | `/`, `/realisations`, `/avis` |
+| Pages générales | `/`, `/realisations`, `/realisations/{chantier}`, `/avis`, `/confidentialite` |
 | Villes | `/douai-59500`, `/valenciennes-59300`, `/arras-62000`, `/caudry-59540` |
-| Services | `/{service}/{ville}` : 5 services × 5 villes = 25 pages |
+| Services | `/{service}/cambrai-59400` : 5 pages. Les anciennes pages des 4 autres villes redirigent vers la page de la ville |
 | Cambrai | Accueil `/` ; `/cambrai-59400` redirige vers `/` |
 | Administration | `/admin`, exclue de l'indexation |
 
