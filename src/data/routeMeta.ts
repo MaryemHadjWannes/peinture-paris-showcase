@@ -66,7 +66,7 @@ const INDEX = "index, follow";
 const NOINDEX = "noindex, nofollow";
 
 export const HOME_META: RouteMeta = {
-  title: "Peintre à Cambrai (59) | HN Rénovation, peinture et enduits",
+  title: "Peintre en bâtiment à Cambrai (59) | HN Rénovation",
   description:
     "HN Rénovation, artisan peintre à Cambrai (59) dans le Nord : peinture intérieure et extérieure, enduits, plâtrerie, façades. Devis gratuit.",
   canonical: `${SITE_URL}/`,

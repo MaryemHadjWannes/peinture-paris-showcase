@@ -41,6 +41,7 @@ Le serveur cherche aussi `dist/index.html` pour les pages publiques : exécuter 
 | `npm run preview` | Aperçu Vite du bundle, sans API |
 | `npm run typecheck` | Vérification TypeScript de l'interface et de la configuration Vite |
 | `npm run lint` | Analyse ESLint |
+| `npm run indexnow` | Après une mise en ligne : signale les pages à Bing et aux autres moteurs IndexNow |
 | `npm run check:seo` | Couverture du sitemap, métadonnées, images de partage et liens du fil d'Ariane |
 | `npm run check:server` | Après build : tests HTTP locaux des pages, redirections et erreurs ; port 5099 libre requis |
 

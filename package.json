@@ -12,6 +12,7 @@
     "start": "tsx server.ts",
     "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
     "check:seo": "node --import tsx scripts/check-seo.ts",
+    "indexnow": "node --import tsx scripts/indexnow.ts",
     "check:server": "node --import tsx scripts/check-server.ts"
   },
   "dependencies": {

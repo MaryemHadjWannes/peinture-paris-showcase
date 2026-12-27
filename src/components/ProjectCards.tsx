@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { projectPath, type Project } from "@/data/projects";
 
-const ProjectCards = ({ title, projects }: { title: string; projects: Project[] }) => (
+const ProjectCards = ({ title, projects, detailed = false }: { title: string; projects: Project[]; detailed?: boolean }) => (
   <section className="container mx-auto max-w-6xl px-4 py-10">
     <h2 className="subsection-title mb-6">{title}</h2>
     <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -20,6 +20,7 @@ const ProjectCards = ({ title, projects }: { title: string; projects: Project[] 
                 className="aspect-[4/3] w-full object-cover"
               />
               <span className="block p-4 font-heading font-semibold text-primary group-hover:underline">{project.title}</span>
+              {detailed ? <span className="block px-4 pb-4 text-sm text-muted-foreground">{project.intro[0]}</span> : null}
             </Link>
           </li>
         );

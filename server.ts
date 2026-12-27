@@ -451,6 +451,17 @@ app.use((req: Request, res: Response, next: express.NextFunction) => {
   if (legacyCityService && citySlugs.has(legacyCityService[1]) && rootServiceRedirects.has(legacyCityService[2])) {
     return res.redirect(301, `/${legacyCityService[2]}/${legacyCityService[1]}`);
   }
+  // Pages of the first version of the site, still shown by Google.
+  const legacyCity = cleanPath.match(/^\/ville\/([^/]+)$/);
+  if (legacyCity && citySlugs.has(legacyCity[1])) {
+    return res.redirect(301, legacyCity[1] === defaultCitySlug ? "/" : `/${legacyCity[1]}`);
+  }
+  if (cleanPath === "/ravalement-facade") {
+    return res.redirect(301, `/peinture-exterieure/${defaultCitySlug}`);
+  }
+  if (cleanPath === "/renovation-interieure") {
+    return res.redirect(301, `/peinture-interieure/${defaultCitySlug}`);
+  }
   if (cleanPath === "/index.html") {
     return res.redirect(301, "/");
   }

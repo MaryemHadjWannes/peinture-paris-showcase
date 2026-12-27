@@ -29,7 +29,7 @@ const Realisations = () => {
             </p>
           </div>
         </div>
-        <ProjectCards title="Chantiers à Cambrai" projects={PROJECTS} />
+        <ProjectCards title="Chantiers à Cambrai" projects={PROJECTS} detailed />
         <Portfolio />
       </main>
       <Footer />
