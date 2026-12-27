@@ -5,9 +5,11 @@ import { OPEN_CONSENT_EVENT, readConsent, saveConsent, type ConsentChoice } from
 // CNIL rules: refusing must be as easy as accepting, and the visitor can change
 // their mind at any time (footer link).
 const CookieConsent = () => {
-  const [open, setOpen] = useState(() => readConsent() === null);
+  const [open, setOpen] = useState(false);
 
+  // Read after mount: the prerendered HTML cannot know the visitor's choice.
   useEffect(() => {
+    if (readConsent() === null) setOpen(true);
     const show = () => setOpen(true);
     window.addEventListener(OPEN_CONSENT_EVENT, show);
     return () => window.removeEventListener(OPEN_CONSENT_EVENT, show);

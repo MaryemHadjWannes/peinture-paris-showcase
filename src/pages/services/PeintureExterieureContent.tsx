@@ -1,6 +1,7 @@
 // src/pages/services/PeintureExterieureContent.tsx
 import React from "react";
 import type { CitySeo } from "@/pages/services/ServiceLayout";
+import ServicePhotos from "@/pages/services/ServicePhotos";
 import { ctaPrimary, ctaSecondary } from "@/pages/services/cta";
 
 type Props = { city: CitySeo };
@@ -58,31 +59,6 @@ function MapEmbed({ city }: { city: CitySeo }) {
   );
 }
 
-function ServicePhotos({ city }: { city: CitySeo }) {
-  return (
-    <div className="grid gap-4">
-      <div className="overflow-hidden rounded-2xl border shadow-sm bg-white/60">
-        <img
-          src="/exterieur1.webp"
-          alt={`Peinture extérieure à ${city.name} (${city.department}) : rénovation et protection de façade par artisan peintre HN Rénovation`}
-          title={`Peinture extérieure à ${city.name} – rénovation façade`}
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
-          width={1400}
-          height={900}
-          className="h-[260px] w-full object-cover"
-        />
-      </div>
-
-      <p className="text-sm text-muted-foreground leading-relaxed">
-        Peinture extérieure et ravalement de façade vont souvent ensemble : nettoyage, traitement, réparation des fissures,
-        puis mise en peinture pour une protection durable contre l’humidité, les UV, le gel et le vieillissement.
-      </p>
-    </div>
-  );
-}
-
 const PriceFactor = ({ title, desc }: { title: string; desc: string }) => (
   <div className="rounded-2xl border bg-white/60 p-5 shadow-sm">
     <div className="font-heading font-semibold">{title}</div>
@@ -125,7 +101,7 @@ export default function PeintureExterieureContent({ city }: Props) {
               </p>
 
               <div className="pt-2 flex flex-col sm:flex-row gap-3">
-                <a href="/#contact" className={ctaPrimary}>
+                <a href="#contact" className={ctaPrimary}>
                   Demander un devis gratuit
                 </a>
                 <a href="/realisations" className={ctaSecondary}>
@@ -156,7 +132,10 @@ export default function PeintureExterieureContent({ city }: Props) {
 
           {/* RIGHT */}
           <div className="rounded-2xl border bg-white/60 p-6 shadow-sm lg:sticky lg:top-36">
-            <ServicePhotos city={city} />
+            <ServicePhotos main="exterieur1">
+              Peinture extérieure et ravalement de façade vont souvent ensemble : nettoyage, traitement, réparation des fissures,
+              puis mise en peinture pour une protection durable contre l’humidité, les UV, le gel et le vieillissement.
+            </ServicePhotos>
           </div>
         </div>
       </section>
@@ -289,7 +268,7 @@ export default function PeintureExterieureContent({ city }: Props) {
         </div>
 
         <div className="mt-6">
-          <a href="/#contact" className={ctaPrimary}>
+          <a href="#contact" className={ctaPrimary}>
             Demander un devis gratuit après visite
           </a>
         </div>
@@ -317,7 +296,7 @@ export default function PeintureExterieureContent({ city }: Props) {
             </ul>
 
             <div className="mt-6 flex flex-col sm:flex-row gap-3">
-              <a href="/#contact" className={ctaPrimary}>
+              <a href="#contact" className={ctaPrimary}>
                 Demander un devis gratuit peinture extérieure / façade
               </a>
               <a href="/realisations" className={ctaSecondary}>

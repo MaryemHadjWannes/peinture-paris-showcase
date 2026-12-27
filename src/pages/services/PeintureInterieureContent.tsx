@@ -1,6 +1,7 @@
 // src/pages/services/PeintureInterieureContent.tsx
 import React from "react";
 import type { CitySeo } from "@/pages/services/ServiceLayout";
+import ServicePhotos from "@/pages/services/ServicePhotos";
 import { ctaPrimary, ctaSecondary } from "@/pages/services/cta";
 
 type Props = { city: CitySeo };
@@ -58,56 +59,6 @@ function MapEmbed({ city }: { city: CitySeo }) {
   );
 }
 
-function ServicePhotos({ city }: { city: CitySeo }) {
-  return (
-    <div className="grid gap-4">
-      <div className="overflow-hidden rounded-2xl border shadow-sm bg-white/60">
-        <img
-          src="/interieur3.webp"
-          alt={`Peinture intérieure à ${city.name} (${city.department}) : peinture murs et plafonds par artisan peintre HN Rénovation`}
-          title={`Peinture intérieure à ${city.name} – murs et plafonds`}
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
-          width={1400}
-          height={900}
-          className="h-[260px] w-full object-cover"
-        />
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="overflow-hidden rounded-2xl border shadow-sm bg-white/60">
-          <img
-            src="/interieur1.webp"
-            alt={`Préparation des murs avant peinture intérieure à ${city.name} : enduit, ratissage et ponçage pour un rendu lisse`}
-            title={`Préparation des murs à ${city.name} (enduit / ratissage)`}
-            loading="lazy"
-            decoding="async"
-            fetchPriority="low"
-            width={900}
-            height={700}
-            className="h-[180px] w-full object-cover"
-          />
-        </div>
-
-        <div className="overflow-hidden rounded-2xl border shadow-sm bg-white/60">
-          <img
-            src="/interieur2.webp"
-            alt={`Finition peinture intérieure à ${city.name} : application soignée, lignes nettes et finition mate/satin/velours`}
-            title={`Finition peinture intérieure à ${city.name}`}
-            loading="lazy"
-            decoding="async"
-            fetchPriority="low"
-            width={900}
-            height={700}
-            className="h-[180px] w-full object-cover"
-          />
-        </div>
-      </div>
-    </div>
-  );
-}
-
 const PriceFactor = ({ title, desc }: { title: string; desc: string }) => (
   <div className="rounded-2xl border bg-white/60 p-5 shadow-sm">
     <div className="font-heading font-semibold">{title}</div>
@@ -150,7 +101,7 @@ export default function PeintureInterieureContent({ city }: Props) {
               </p>
 
               <div className="pt-2 flex flex-col sm:flex-row gap-3">
-                <a href="/#contact" className={ctaPrimary}>
+                <a href="#contact" className={ctaPrimary}>
                   Demander un devis gratuit
                 </a>
                 <a href="/realisations" className={ctaSecondary}>
@@ -181,7 +132,7 @@ export default function PeintureInterieureContent({ city }: Props) {
 
           {/* RIGHT */}
           <div className="rounded-2xl border bg-white/60 p-6 shadow-sm lg:sticky lg:top-36">
-            <ServicePhotos city={city} />
+            <ServicePhotos main="interieur3" others={["interieur1", "interieur2"]} />
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
               Pour une rénovation intérieure réussie, la préparation (enduits/ratissage) est aussi importante que la
               peinture : elle conditionne le rendu final et la durabilité.
@@ -334,7 +285,7 @@ export default function PeintureInterieureContent({ city }: Props) {
         </div>
 
         <div className="mt-6">
-          <a href="/#contact" className={ctaPrimary}>
+          <a href="#contact" className={ctaPrimary}>
             Demander un devis gratuit après visite
           </a>
         </div>
@@ -362,7 +313,7 @@ export default function PeintureInterieureContent({ city }: Props) {
             </ul>
 
             <div className="mt-6 flex flex-col sm:flex-row gap-3">
-              <a href="/#contact" className={ctaPrimary}>
+              <a href="#contact" className={ctaPrimary}>
                 Demander un devis gratuit peinture intérieure
               </a>
               <a href="/realisations" className={ctaSecondary}>

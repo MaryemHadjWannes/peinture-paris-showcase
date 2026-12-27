@@ -2,8 +2,8 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { CITIES, SERVICES, cityPath } from '../src/data/seo';
-import { getRouteMeta } from '../src/data/routeMeta';
+import { CITIES, SERVICES } from '../src/data/seo';
+import { getRouteMeta, PUBLIC_PATHS } from '../src/data/routeMeta';
 
 const port = '5099';
 const server = spawn(process.execPath, ['--import', 'tsx', 'server.ts'], {
@@ -21,8 +21,8 @@ try {
       if (chunk.toString().includes('Server running')) { clearTimeout(timeout); resolve(); }
     });
   });
-  const paths = [...new Set(['/', '/avis', '/realisations', ...CITIES.map(cityPath),
-    ...CITIES.flatMap(city => SERVICES.map(service => `/${service.slug}/${city.slug}`))])];
+  const paths = PUBLIC_PATHS;
+  const headings = new Set<string>();
   for (const pathname of paths) {
     const response = await fetch(`http://localhost:${port}${pathname}`);
     assert.equal(response.status, 200, pathname);
@@ -31,6 +31,10 @@ try {
     assert.ok(html.includes(`<title>${meta.title}</title>`), `Wrong initial title: ${pathname}`);
     assert.ok(html.includes(`rel="canonical" href="${meta.canonical}"`), `Wrong canonical: ${pathname}`);
     assert.equal((html.match(/name="description"/g) ?? []).length, 1, pathname);
+    const h1 = html.match(/<h1[^>]*>(.*?)<\/h1>/gs) ?? [];
+    assert.equal(h1.length, 1, `One prerendered <h1> expected: ${pathname}`);
+    assert.ok(!headings.has(h1[0]), `Duplicate <h1>: ${pathname}`);
+    headings.add(h1[0]);
   }
   const redirects = [['/cambrai-59400', '/'], ['/artisan-peintre-cambrai', '/artisan-peintre/cambrai-59400'],
     ['/ville/douai-59500/enduit', '/enduit/douai-59500'], ['/avis/', '/avis'], ['/index.html', '/'],
@@ -40,11 +44,14 @@ try {
     assert.equal(response.status, 301, from);
     assert.equal(response.headers.get('location'), to, from);
   }
-  for (const pathname of ['/missing', '/administrator', '/admin-fake', '/missing/cambrai-59400', '/enduit/missing']) {
+  for (const pathname of ['/missing', '/administrator', '/admin-fake', '/missing/cambrai-59400', '/enduit/missing', '/realisations/missing']) {
     const response = await fetch(`http://localhost:${port}${pathname}`);
     assert.equal(response.status, 404, pathname);
     assert.ok((await response.text()).includes('noindex, nofollow'), pathname);
   }
+  const home = await (await fetch(`http://localhost:${port}/`)).text();
+  const script = home.match(/src="(\/assets\/[^"]+\.js)"/)![1];
+  assert.match((await fetch(`http://localhost:${port}${script}`)).headers.get('cache-control') ?? '', /immutable/);
   assert.equal((await fetch(`http://localhost:${port}/index.php`)).status, 410);
   console.log(`Server checks passed: ${paths.length} pages, ${redirects.length} redirects and 404/410 responses.`);
 } finally {

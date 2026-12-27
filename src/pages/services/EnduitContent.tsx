@@ -1,6 +1,7 @@
 // src/pages/services/EnduitContent.tsx
 import React from "react";
 import type { CitySeo } from "@/pages/services/ServiceLayout";
+import ServicePhotos from "@/pages/services/ServicePhotos";
 import { ctaPrimary, ctaSecondary } from "@/pages/services/cta";
 
 type Props = { city: CitySeo };
@@ -58,62 +59,6 @@ function MapEmbed({ city }: { city: CitySeo }) {
   );
 }
 
-function ServicePhotos({ city }: { city: CitySeo }) {
-  // Re-use your existing interior images (no new files required)
-  return (
-    <div className="grid gap-4">
-      <div className="overflow-hidden rounded-2xl border shadow-sm bg-white/60">
-        <img
-          src="/enduit2.webp"
-          alt={`Enduit intérieur à ${city.name} (${city.department}) : murs lisses avant peinture, préparation et finitions par artisan`}
-          title={`Enduit intérieur à ${city.name} – murs lisses`}
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
-          width={1400}
-          height={900}
-          className="h-[260px] w-full object-cover"
-        />
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="overflow-hidden rounded-2xl border shadow-sm bg-white/60">
-          <img
-            src="/enduit1.webp"
-            alt={`Préparation des murs à ${city.name} : ratissage, bandes calicot et ponçage avant enduit`}
-            title={`Préparation murs à ${city.name} – ratissage / bandes`}
-            loading="lazy"
-            decoding="async"
-            fetchPriority="low"
-            width={900}
-            height={700}
-            className="h-[180px] w-full object-cover"
-          />
-        </div>
-
-        <div className="overflow-hidden rounded-2xl border shadow-sm bg-white/60">
-          <img
-            src="/enduit3.webp"
-            alt={`Enduit de finition à ${city.name} : correction des défauts, rendu lisse et prêt à peindre`}
-            title={`Enduit de finition à ${city.name} – prêt à peindre`}
-            loading="lazy"
-            decoding="async"
-            fetchPriority="low"
-            width={900}
-            height={700}
-            className="h-[180px] w-full object-cover"
-          />
-        </div>
-      </div>
-
-      <p className="text-sm text-muted-foreground leading-relaxed">
-        Un enduit bien réalisé améliore l’aspect des murs, corrige les défauts et garantit une finition peinture plus nette
-        et durable.
-      </p>
-    </div>
-  );
-}
-
 const PriceFactor = ({ title, desc }: { title: string; desc: string }) => (
   <div className="rounded-2xl border bg-white/60 p-5 shadow-sm">
     <div className="font-heading font-semibold">{title}</div>
@@ -128,7 +73,7 @@ export default function EnduitContent({ city }: Props) {
       {/* HERO (H1 full width) */}
       <section className="container mx-auto px-4 pt-10 pb-8 max-w-5xl">
         <h1 className="text-3xl md:text-5xl font-heading font-bold leading-tight">
-          Enduit intérieur à {city.name} ({city.postalCode})
+          Enduit et ratissage à {city.name} ({city.postalCode})
         </h1>
 
         <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:items-start">
@@ -148,7 +93,7 @@ export default function EnduitContent({ city }: Props) {
               </p>
 
               <div className="pt-2 flex flex-col sm:flex-row gap-3">
-                <a href="/#contact" className={ctaPrimary}>
+                <a href="#contact" className={ctaPrimary}>
                   Demander un devis gratuit
                 </a>
                 <a href="/realisations" className={ctaSecondary}>
@@ -179,7 +124,10 @@ export default function EnduitContent({ city }: Props) {
 
           {/* RIGHT */}
           <div className="rounded-2xl border bg-white/60 p-6 shadow-sm lg:sticky lg:top-36">
-            <ServicePhotos city={city} />
+            <ServicePhotos main="enduit2" others={["enduit1", "enduit3"]}>
+              Un enduit bien réalisé améliore l’aspect des murs, corrige les défauts et garantit une finition peinture plus nette
+              et durable.
+            </ServicePhotos>
           </div>
         </div>
       </section>
@@ -294,7 +242,7 @@ export default function EnduitContent({ city }: Props) {
         </div>
 
         <div className="mt-6">
-          <a href="/#contact" className={ctaPrimary}>
+          <a href="#contact" className={ctaPrimary}>
             Demander un devis gratuit après visite
           </a>
         </div>
@@ -322,7 +270,7 @@ export default function EnduitContent({ city }: Props) {
             </ul>
 
             <div className="mt-6 flex flex-col sm:flex-row gap-3">
-              <a href="/#contact" className={ctaPrimary}>
+              <a href="#contact" className={ctaPrimary}>
                 Demander un devis gratuit enduit intérieur
               </a>
               <a href="/realisations" className={ctaSecondary}>

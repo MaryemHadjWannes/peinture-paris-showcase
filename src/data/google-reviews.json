@@ -2,15 +2,22 @@
   "source": "google_manual",
   "businessName": "HN Rénovation",
   "googleMapsUrl": "https://share.google/vzwlntBY47tXjtdBW",
-  "lastUpdated": "2025-12-22",
-  "summary": { "rating": 5.0, "totalReviews": 7 },
+  "lastUpdated": "2026-12-27",
+  "summary": {
+    "rating": 5.0,
+    "totalReviews": 8
+  },
   "reviews": [
     {
+      "authorName": "Geoffrey Halut",
+      "rating": 5,
+      "dateISO": "2026-11-12",
+      "text": "Entreprise consciencieuse, respectueuse, nous recommandons +++ Merci à vous"
+    },
+    {
       "authorName": "Catherine Taine",
-      "authorMeta": "1 review • 0 photos",
       "rating": 5,
       "dateISO": "2025-12-19",
-      "visited": "2025-12",
       "title": "Hn rénovation un peintre professionnel de cambrai",
       "text": "Travail propre, détails respectés et finitions parfaite. Entreprise sérieuse",
       "ownerReply": {
@@ -20,10 +27,8 @@
     },
     {
       "authorName": "Abesi Aref",
-      "authorMeta": "0 reviews • 0 photos",
       "rating": 5,
       "dateISO": "2025-12-01",
-      "visited": "2025-12",
       "text": null,
       "ownerReply": {
         "dateISO": "2025-12-15",
@@ -32,10 +37,8 @@
     },
     {
       "authorName": "Romain Delsart",
-      "authorMeta": "1 review • 0 photos",
       "rating": 5,
       "dateISO": "2025-12-01",
-      "visited": "2025-12",
       "text": "Travail impeccable : professionnel, à l’écoute et très soigneux. Je suis vraiment satisfait du résultat. Je recommande vivement !",
       "ownerReply": {
         "dateISO": "2025-12-15",
@@ -44,10 +47,8 @@
     },
     {
       "authorName": "Hélène Taine",
-      "authorMeta": "6 reviews • 2 photos",
       "rating": 5,
       "dateISO": "2025-12-01",
-      "visited": "2025-12",
       "text": null,
       "ownerReply": {
         "dateISO": "2025-12-15",
@@ -56,10 +57,8 @@
     },
     {
       "authorName": "Maryem Hadj Wannes",
-      "authorMeta": "0 reviews • 0 photos",
       "rating": 5,
       "dateISO": "2025-12-01",
-      "visited": "2025-11",
       "text": null,
       "ownerReply": {
         "dateISO": "2025-12-19",
@@ -68,10 +67,8 @@
     },
     {
       "authorName": "amine ben khaled",
-      "authorMeta": "3 reviews • 0 photos",
       "rating": 5,
       "dateISO": "2025-09-22",
-      "visited": "2025-09",
       "text": null,
       "ownerReply": {
         "dateISO": "2025-12-19",
@@ -80,10 +77,8 @@
     },
     {
       "authorName": "Kouiek Kamel",
-      "authorMeta": "1 review • 0 photos",
       "rating": 5,
       "dateISO": "2026-05-18",
-      "visited": "2026-05",
       "title": "Un travail de haute qualité",
       "text": "Un grand merci pour le travail réalisé, un professionnel très méticuleux et soucieux du travail bien fait. Nous sommes plus que satisfait. En plus d’être professionnel, Habib est sérieux, respectueux et discret. Nous repasserons par vos services rapidement pour un autre chantier. Merci pour le travail de haute qualité. Je recommande les yeux fermés.",
       "ownerReply": {

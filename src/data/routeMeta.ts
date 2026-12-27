@@ -4,6 +4,7 @@
 // not run JavaScript) get a unique title, description, canonical and Open Graph
 // preview for each URL. Keep imports relative: server.ts runs this file with tsx.
 import { CITIES, DEFAULT_CITY, SERVICES, cityPath, type City } from "./seo";
+import { PROJECTS, getProjectBySlug, projectPath, type Project } from "./projects";
 
 export const SITE_URL = "https://hn-renovation.fr";
 export const SITE_NAME = "HN Rénovation";
@@ -48,20 +49,24 @@ const HERO_PRELOAD = {
   imagesizes: "100vw",
 };
 
-// First image of each service page (src/pages/services/*Content.tsx).
+// First image of each service page (src/pages/services/*Content.tsx), displayed by
+// ServicePhotos.tsx with the same candidates and sizes.
+const SERVICE_PHOTO_SIZES = "(min-width: 1024px) 430px, 100vw";
 const SERVICE_IMAGES: Record<string, string> = {
-  "peinture-exterieure": "/exterieur1.webp",
-  "peinture-interieure": "/interieur3.webp",
-  enduit: "/enduit2.webp",
-  platrerie: "/enduit2.webp",
-  "artisan-peintre": "/exterieur1.webp",
+  "peinture-exterieure": "/exterieur1",
+  "peinture-interieure": "/interieur3",
+  enduit: "/enduit2",
+  platrerie: "/enduit2",
+  "artisan-peintre": "/exterieur1",
 };
+
+export const PROJECT_PHOTO_SIZES = "(min-width: 1024px) 480px, (min-width: 640px) 50vw, 100vw";
 
 const INDEX = "index, follow";
 const NOINDEX = "noindex, nofollow";
 
 export const HOME_META: RouteMeta = {
-  title: "HN Rénovation | Peintre à Cambrai (59) - Peinture intérieure",
+  title: "Peintre à Cambrai (59) | HN Rénovation, peinture et enduits",
   description:
     "HN Rénovation, artisan peintre à Cambrai (59) dans le Nord : peinture intérieure et extérieure, enduits, plâtrerie, façades. Devis gratuit.",
   canonical: `${SITE_URL}/`,
@@ -88,6 +93,15 @@ export const AVIS_META: RouteMeta = {
   ogDescription:
     "Avis clients HN Rénovation à Cambrai (59) : retours sur la qualité des travaux de peinture intérieure et extérieure.",
   canonical: `${SITE_URL}/avis`,
+  robots: INDEX,
+  ogImage: HERO_OG_IMAGE,
+};
+
+export const PRIVACY_META: RouteMeta = {
+  title: "Politique de confidentialité | HN Rénovation",
+  description:
+    "Données personnelles sur hn-renovation.fr : formulaire de devis, mesure d’audience, services externes et exercice de vos droits.",
+  canonical: `${SITE_URL}/confidentialite`,
   robots: INDEX,
   ogImage: HERO_OG_IMAGE,
 };
@@ -128,7 +142,9 @@ export function getServiceMeta(serviceSlug: string, city: City): RouteMeta | nul
     canonical,
     robots: INDEX,
     ogImage: PAINTING_OG_IMAGE,
-    preloadImage: image ? { type: "image/webp", href: image } : undefined,
+    preloadImage: image
+      ? { type: "image/webp", imagesrcset: `${image}-640.webp 640w, ${image}.webp 1080w`, imagesizes: SERVICE_PHOTO_SIZES }
+      : undefined,
     breadcrumbs: service
       ? [
           HOME_CRUMB,
@@ -151,13 +167,13 @@ export function getServiceMeta(serviceSlug: string, city: City): RouteMeta | nul
       return {
         ...base,
         title: `Peinture intérieure à ${city.name} (${city.postalCode}) | HN Rénovation`,
-        description: `Peinture intérieure à ${city.name} : murs, plafonds, préparation, finitions. Devis gratuit.`,
+        description: `Peinture intérieure à ${city.name} : murs, plafonds et boiseries, avec rebouchage, ratissage et finitions mates, satinées ou velours. Devis gratuit.`,
       };
     case "enduit":
       return {
         ...base,
-        title: `Enduit professionnel à ${city.name} (${city.postalCode}) | HN Rénovation`,
-        description: `Enduit professionnel à ${city.name} : ratissage, bandes, préparation des supports avant peinture et finitions lisses. Devis gratuit.`,
+        title: `Enduit et ratissage à ${city.name} (${city.postalCode}) | HN Rénovation`,
+        description: `Enduit et ratissage à ${city.name} : rebouchage, bandes, préparation des supports avant peinture et finitions lisses. Devis gratuit.`,
       };
     case "platrerie":
       return {
@@ -176,12 +192,47 @@ export function getServiceMeta(serviceSlug: string, city: City): RouteMeta | nul
   }
 }
 
+export function getProjectMeta(project: Project): RouteMeta {
+  const canonical = `${SITE_URL}${projectPath(project)}`;
+  const cover = project.photos[0];
+  return {
+    title: project.metaTitle,
+    description: project.description,
+    canonical,
+    robots: INDEX,
+    ogImage: `${SITE_URL}/realisations/${project.ogImage}`,
+    // Same candidates and sizes as the first photo of src/pages/ProjectPage.tsx.
+    preloadImage: {
+      type: "image/webp",
+      imagesrcset: `/realisations/${cover.file}-640.webp 640w, /realisations/${cover.file}.webp ${cover.width}w`,
+      imagesizes: PROJECT_PHOTO_SIZES,
+    },
+    breadcrumbs: [
+      HOME_CRUMB,
+      { name: "Réalisations", url: `${SITE_URL}/realisations` },
+      { name: project.title, url: canonical },
+    ],
+  };
+}
+
+/** Every public, indexable URL path: prerendered at build and listed in the sitemap. */
+export const PUBLIC_PATHS: string[] = [
+  "/",
+  "/realisations",
+  ...PROJECTS.map(projectPath),
+  "/avis",
+  "/confidentialite",
+  ...CITIES.filter((city) => city.slug !== DEFAULT_CITY.slug).map(cityPath),
+  ...CITIES.flatMap((city) => SERVICES.map((service) => `/${service.slug}/${city.slug}`)),
+];
+
 /** Metadata for a URL path, or null when the route does not exist (404). */
 export function getRouteMeta(pathname: string): RouteMeta | null {
   const cleanPath = pathname.replace(/\/+$/, "") || "/";
   if (cleanPath === "/") return HOME_META;
   if (cleanPath === "/realisations") return REALISATIONS_META;
   if (cleanPath === "/avis") return AVIS_META;
+  if (cleanPath === "/confidentialite") return PRIVACY_META;
   if (cleanPath === "/admin" || cleanPath.startsWith("/admin/")) return ADMIN_META;
 
   const parts = cleanPath.split("/").filter(Boolean);
@@ -190,6 +241,10 @@ export function getRouteMeta(pathname: string): RouteMeta | null {
     return city ? getCityMeta(city) : null;
   }
   if (parts.length === 2) {
+    if (parts[0] === "realisations") {
+      const project = getProjectBySlug(parts[1]);
+      return project ? getProjectMeta(project) : null;
+    }
     const city = CITIES.find((c) => c.slug === parts[1]);
     return city ? getServiceMeta(parts[0], city) : null;
   }

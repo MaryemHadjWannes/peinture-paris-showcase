@@ -15,7 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Star, ExternalLink, MessageSquareQuote, ArrowRight } from "lucide-react";
-import { GoogleReview, useGoogleReviews } from "@/hooks/useGoogleReviews";
+import { formatReviewDate, googleReviews, type GoogleReview } from "@/data/googleReviews";
 import { useIntersectionAnimation } from "@/hooks/useIntersectionAnimation";
 
 type Review = GoogleReview;
@@ -43,10 +43,7 @@ const sortReviews = (items: Review[], sort: SortKey) => {
 };
 
 const Avis: React.FC = () => {
-  const { data } = useGoogleReviews();
-  const reviews: Review[] = data?.reviews ?? [];
-  const summary = data?.summary ?? {};
-  const googleMapsUrl: string | undefined = data?.googleMapsUrl;
+  const { reviews, summary, googleMapsUrl } = googleReviews;
 
   const [sort, setSort] = React.useState<SortKey>("withTextFirst");
 
@@ -219,14 +216,9 @@ const ReviewItem: React.FC<{ review: Review; index: number }> = ({ review: r, in
               <CardTitle className="text-lg font-heading text-primary truncate">
                 {r.authorName}
               </CardTitle>
-              {r.authorMeta ? (
-                <div className="text-xs text-muted-foreground">{r.authorMeta}</div>
-              ) : null}
               <div className="mt-2 flex items-center gap-2">
                 <Stars value={r.rating} />
-                {r.relativeDate ? (
-                  <span className="text-xs text-muted-foreground">{r.relativeDate}</span>
-                ) : null}
+                <span className="text-xs text-muted-foreground">{formatReviewDate(r.dateISO)}</span>
               </div>
             </div>
 
@@ -243,19 +235,11 @@ const ReviewItem: React.FC<{ review: Review; index: number }> = ({ review: r, in
             <p className="text-sm text-muted-foreground">Avis sans commentaire.</p>
           )}
 
-          {r.visited ? (
-            <div className="text-xs text-muted-foreground">
-              Visité: <span className="font-medium">{r.visited}</span>
-            </div>
-          ) : null}
-
           {r.ownerReply?.text ? (
             <div className="rounded-xl border border-border/60 bg-background/50 p-4">
               <div className="flex items-center justify-between gap-2">
                 <div className="text-xs font-semibold">Réponse du propriétaire</div>
-                {r.ownerReply.relativeDate ? (
-                  <div className="text-xs text-muted-foreground">{r.ownerReply.relativeDate}</div>
-                ) : null}
+                <div className="text-xs text-muted-foreground">{formatReviewDate(r.ownerReply.dateISO)}</div>
               </div>
               <p className="text-sm text-muted-foreground mt-2">{r.ownerReply.text}</p>
             </div>

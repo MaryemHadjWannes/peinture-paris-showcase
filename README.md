@@ -8,9 +8,11 @@ Le nom historique du dépôt ne correspond pas à la zone commerciale : le site 
 
 - **Interface** : React 18, TypeScript, Vite, Tailwind CSS, composants Radix et React Router.
 - **Serveur** : Express dans `server.ts`, qui sert `dist/`, injecte les métadonnées propres à chaque URL et expose les API.
+- **Rendu initial** : le HTML complet de chaque page est généré au build (`scripts/prerender.ts`) et envoyé par `server.ts` ; React prend ensuite le relais. Un composant ne doit donc pas lire `window` ou la date du jour pendant son rendu.
+- **Chantiers** : une page par chantier, décrite dans `src/data/projects.ts` ; photos dans `public/realisations/` (`nom.webp` et `nom-640.webp`). Ajouter l'URL à `public/sitemap.xml`.
 - **Photos** : Cloudflare R2 ; gestion protégée par authentification JWT dans `/admin`.
 - **Devis** : formulaire envoyé directement à Formspree. Les photos sont transmises ensuite par e-mail, pas par ce formulaire.
-- **Avis affichés** : fichier éditorial `public/data/google-reviews.json`. La route Google Places `/api/reviews` est distincte et n'alimente pas les composants actuels.
+- **Avis affichés** : fichier éditorial `src/data/google-reviews.json` (nombre d’avis et note compris, à mettre à jour ensemble). La route Google Places `/api/reviews` est distincte et n'alimente pas les composants actuels.
 - **Audience** : Google Analytics après accord dans le bandeau cookies.
 
 ## Installation et développement
@@ -34,7 +36,7 @@ Le serveur cherche aussi `dist/index.html` pour les pages publiques : exécuter 
 | Commande | Usage |
 | --- | --- |
 | `npm run dev` | Interface avec rechargement automatique |
-| `npm run build` | Compilation de l'interface dans `dist/` |
+| `npm run build` | Compilation de l'interface dans `dist/`, puis rendu HTML de chaque page publique dans `dist-ssr/pages.json` |
 | `npm start` | Serveur Express et API |
 | `npm run preview` | Aperçu Vite du bundle, sans API |
 | `npm run typecheck` | Vérification TypeScript de l'interface et de la configuration Vite |

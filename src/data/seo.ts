@@ -60,7 +60,7 @@ export type Service = {
 };
 
 export const SERVICES: Service[] = [
-  { slug: "enduit", label: "Enduit professionnel", path: "/enduit" },
+  { slug: "enduit", label: "Enduit et ratissage", path: "/enduit" },
   { slug: "peinture-interieure", label: "Peinture intérieure", path: "/peinture-interieure" },
   { slug: "peinture-exterieure", label: "Peinture extérieure", path: "/peinture-exterieure" },
   { slug: "platrerie", label: "Plâtrerie et finitions", path: "/platrerie" },

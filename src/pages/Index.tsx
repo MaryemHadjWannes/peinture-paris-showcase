@@ -2,6 +2,8 @@ import { Suspense, lazy } from "react";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import LazyRender from "@/components/LazyRender";
+import ProjectCards from "@/components/ProjectCards";
+import { PROJECTS } from "@/data/projects";
 import { CITIES, DEFAULT_CITY, cityPath } from "@/data/seo";
 import { HOME_META } from "@/data/routeMeta";
 import SeoHead from "@/components/SeoHead";
@@ -30,16 +32,15 @@ const Index = () => {
           priority
           titleOverride="Entreprise de peinture à Cambrai (Nord) et alentours"
         />
+        <ProjectCards title="Chantiers à Cambrai en photos" projects={PROJECTS} />
         <LazyRender minHeight="560px">
           <Suspense fallback={null}>
             <PortfolioPreview city={city} />
           </Suspense>
         </LazyRender>
-        <LazyRender minHeight="420px">
-          <Suspense fallback={null}>
-            <GoogleReviews />
-          </Suspense>
-        </LazyRender>
+        <Suspense fallback={null}>
+          <GoogleReviews />
+        </Suspense>
         <section className="container mx-auto px-4 py-12">
           <div className="max-w-4xl mx-auto">
             <h2 className="subsection-title text-primary mb-4">
@@ -116,11 +117,9 @@ const Index = () => {
           </div>
         </section>
       </main>
-      <LazyRender minHeight="480px" rootMargin="200px">
-        <Suspense fallback={null}>
-          <Footer />
-        </Suspense>
-      </LazyRender>
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
     </div>
   );
 };

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HN Rénovation | Peintre à Cambrai (59) - Peinture intérieure</title>
+    <title>Peintre à Cambrai (59) | HN Rénovation, peinture et enduits</title>
     <meta name="author" content="HN Rénovation" />
 
     <link rel="preload" as="font" href="/fonts/Inter-300-600.woff2" type="font/woff2" crossorigin>
@@ -53,7 +53,11 @@
             "url": "https://hn-renovation.fr/",
             "telephone": "+33 6 02 22 80 01",
             "email": "hn.renovation.fr@gmail.com",
-            "image": "https://hn-renovation.fr/hn-logo.png",
+            "image": [
+              "https://hn-renovation.fr/realisations/piece-spots-apres-og.jpg",
+              "https://hn-renovation.fr/realisations/facade-ocre-og.jpg",
+              "https://hn-renovation.fr/realisations/maison-piece-apres-og.jpg"
+            ],
             "logo": "https://hn-renovation.fr/hn-logo.png",
             "priceRange": "€€",
             "address": {
@@ -107,43 +111,12 @@
         ]
       }
     </script>
-
+    <!-- Sections fade in with JavaScript: show them when it is disabled. -->
+    <noscript><style>.opacity-0 { opacity: 1 !important; }</style></noscript>
   </head>
   <body>
-    <div id="root">
-      <noscript>
-        <section>
-          <h1>HN Rénovation - Artisan peintre à Cambrai (59)</h1>
-          <p>
-            Entreprise de peinture à Cambrai (Nord). Peinture intérieure et extérieure, enduits, plâtrerie, façades.
-            Intervention rapide, finitions soignées et devis gratuit.
-          </p>
-          <h2>Services de peinture</h2>
-          <ul>
-            <li>Peinture intérieure : murs, plafonds, boiseries, finitions.</li>
-            <li>Peinture extérieure : façades, pignons, protections durables.</li>
-            <li>Enduit professionnel : ratissage, bandes, supports lisses.</li>
-            <li>Plâtrerie et finitions : reprises, rénovations, préparation avant peinture.</li>
-          </ul>
-          <h2>Zones d'intervention</h2>
-          <p>Cambrai, Douai, Valenciennes, Arras, Caudry et alentours.</p>
-          <h2>Pages principales</h2>
-          <ul>
-            <li><a href="/realisations">Réalisations</a></li>
-            <li><a href="/avis">Avis clients</a></li>
-            <li><a href="/artisan-peintre/cambrai-59400">Artisan peintre à Cambrai</a></li>
-            <li><a href="/peinture-interieure/cambrai-59400">Peinture intérieure à Cambrai</a></li>
-            <li><a href="/peinture-exterieure/cambrai-59400">Peinture extérieure à Cambrai</a></li>
-            <li><a href="/enduit/cambrai-59400">Enduit professionnel à Cambrai</a></li>
-            <li><a href="/platrerie/cambrai-59400">Plâtrerie et finitions à Cambrai</a></li>
-          </ul>
-          <h2>Contact</h2>
-          <p>103 rue Saint Ladre, 59400 Cambrai</p>
-          <p>Téléphone : <a href="tel:+33602228001">06 02 22 80 01</a></p>
-          <p>Email : <a href="mailto:hn.renovation.fr@gmail.com">hn.renovation.fr@gmail.com</a></p>
-        </section>
-      </noscript>
-    </div>
+    <!-- server.ts inserts the prerendered page here (see scripts/prerender.ts) -->
+    <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
