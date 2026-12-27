@@ -10,7 +10,9 @@ const { render } = (await import(entry)) as { render: (url: string) => Promise<s
 
 const pages: Record<string, string> = {};
 for (const path of PUBLIC_PATHS) {
-  const html = await render(path);
+  // React's stream leaves a null byte before an accented letter that falls on
+  // the edge of its buffer, which cuts words such as "extérieure" in two.
+  const html = (await render(path)).replaceAll("\0", "");
   if (!html.includes("<h1")) throw new Error(`No <h1> in the prerendered page ${path}`);
   pages[path] = html;
 }
