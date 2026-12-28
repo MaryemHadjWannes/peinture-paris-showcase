@@ -119,6 +119,8 @@ app.use((req, res, next) => {
   }
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("X-Frame-Options", "SAMEORIGIN"); // for browsers without CSP frame-ancestors
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   next();
 });
 
@@ -555,6 +557,8 @@ app.use((req: Request, res: Response) => {
     (found && getRouteMeta(req.path)) || NOT_FOUND_META,
     Object.hasOwn(prerenderedPages, req.path) ? prerenderedPages[req.path] : "",
   );
+  // Pages change with each deployment: browsers check for a new version (ETag).
+  res.setHeader("Cache-Control", "no-cache");
   // Unknown route → 404 status but render SPA 404 screen
   res.status(found ? 200 : 404);
   if (html === null) return res.sendFile(indexPath);

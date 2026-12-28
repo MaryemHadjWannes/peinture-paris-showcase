@@ -15,7 +15,7 @@ for (const pathname of canonicalPaths) {
   const meta = getRouteMeta(pathname);
   assert.ok(meta?.description && meta.canonical && meta.ogImage, `Missing metadata: ${pathname}`);
   assert.equal(meta.canonical, `${SITE_URL}${pathname}`);
-  assert.equal(meta.robots, 'index, follow');
+  assert.equal(meta.robots, 'index, follow, max-image-preview:large');
   assert.ok(!titles.has(meta.title), `Duplicate title: ${meta.title}`);
   titles.add(meta.title);
   assert.ok(existsSync(`public${new URL(meta.ogImage).pathname}`), `Missing social image: ${meta.ogImage}`);

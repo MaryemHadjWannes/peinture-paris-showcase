@@ -19,8 +19,9 @@ const Faq: React.FC<FaqProps> = ({ city }) => {
       answer: `Nous intervenons à ${city.name} (${city.postalCode}) et dans les alentours : ${nearbyText}. Pour un chantier plus éloigné, contactez-nous et nous vérifierons la faisabilité.`,
     },
     {
-      question: `Proposez-vous des devis gratuits à ${city.name} ?`,
-      answer: `Oui, nos devis sont gratuits et sans engagement. Contactez-nous par téléphone ou via le formulaire pour recevoir une estimation rapide.`,
+      question: "Proposez-vous des devis gratuits ?",
+      answer: 
+        "Oui, nos devis sont gratuits et sans engagement. Contactez-nous par téléphone ou via le formulaire pour recevoir une estimation rapide.",
     },
     {
       question: "Quels types de travaux réalisez-vous ?",
@@ -82,7 +83,7 @@ const Faq: React.FC<FaqProps> = ({ city }) => {
                 className="group border border-border/60 rounded-xl bg-card px-3 sm:px-4"
               >
                 <summary className="flex cursor-pointer items-center justify-between py-3 sm:py-4 text-left text-sm sm:text-base md:text-[15px] font-semibold transition-all hover:underline">
-                  {faq.question}
+                  <h3 className="font-body text-[length:inherit] font-semibold leading-[inherit]">{faq.question}</h3>
                   <span className="text-muted-foreground transition-transform duration-200 group-open:rotate-180">▾</span>
                 </summary>
                 <div className="pb-4 sm:pb-5 text-sm sm:text-base text-muted-foreground leading-relaxed">

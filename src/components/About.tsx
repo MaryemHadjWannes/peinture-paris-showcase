@@ -67,15 +67,7 @@ const About: React.FC<AboutProps> = ({ city }) => {
               ].join(" ")}
             >
               <p>
-                <strong className="text-primary">HN Rénovation</strong> est une{" "}
-                <strong className="text-primary">
-                  entreprise de peinture et de rénovation
-                </strong>{" "}
-                intervenant à{" "}
-                <strong className="text-primary">
-                  {city.name} ({city.postalCode})
-                </strong>
-                . Nous accompagnons particuliers et professionnels avec un haut niveau d'exigence sur la préparation
+                Nous accompagnons particuliers et professionnels avec un haut niveau d'exigence sur la préparation
                 des supports, les finitions et la durabilité des matériaux.
               </p>
 
