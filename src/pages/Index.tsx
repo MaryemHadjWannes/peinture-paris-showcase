@@ -30,7 +30,7 @@ const Index = () => {
         <Hero
           city={city}
           priority
-          titleOverride="Entreprise de peinture à Cambrai (Nord) et alentours"
+          titleOverride="Peintre en bâtiment à Cambrai (Nord) et alentours"
         />
         <ProjectCards title="Chantiers à Cambrai en photos" projects={PROJECTS} />
         <LazyRender minHeight="560px">

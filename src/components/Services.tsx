@@ -53,7 +53,7 @@ const baseServices = [
 ];
 
 // Service card component with animation
-const ServiceCard: React.FC<{ service: (typeof baseServices)[number]; city: City; index: number; onScrollToSection: (id: string) => void }> = ({ service, city, index, onScrollToSection }) => {
+const ServiceCard: React.FC<{ service: (typeof baseServices)[number]; index: number; onScrollToSection: (id: string) => void }> = ({ service, index, onScrollToSection }) => {
   const { ref, isVisible } = useIntersectionAnimation();
   const IconComponent = service.icon;
   
@@ -86,7 +86,7 @@ const ServiceCard: React.FC<{ service: (typeof baseServices)[number]; city: City
           </div>
 
           <CardTitle className="text-xl font-heading text-primary">
-            {service.title} à {city.name}
+            {service.title}
           </CardTitle>
         </CardHeader>
 
@@ -158,7 +158,6 @@ const Services: React.FC<ServicesProps> = ({ city, serviceFocus }) => {
               <ServiceCard
                 key={service.slug}
                 service={service}
-                city={city}
                 index={index}
                 onScrollToSection={scrollToSection}
               />

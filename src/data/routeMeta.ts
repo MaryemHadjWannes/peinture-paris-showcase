@@ -62,7 +62,8 @@ const SERVICE_IMAGES: Record<string, string> = {
 
 export const PROJECT_PHOTO_SIZES = "(min-width: 1024px) 480px, (min-width: 640px) 50vw, 100vw";
 
-const INDEX = "index, follow";
+// Lets Google show the job photos in large size in its results and in Discover.
+const INDEX = "index, follow, max-image-preview:large";
 const NOINDEX = "noindex, nofollow";
 
 export const HOME_META: RouteMeta = {
